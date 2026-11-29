@@ -1,0 +1,86 @@
+import java.io.*;
+import java.util.*;
+ 
+class Node{
+    int data;
+    Node next;
+    Node(int data){
+        this.data = data;
+        next = null;
+    }
+}
+class LinkedList{
+    Node head;
+    void add(int data ){
+        Node new_node = new Node(data);
+        if(head == null){
+            head = new_node;
+            return;
+        }
+        Node current = head;
+        while(current.next !=null){
+            current = current.next;
+        }
+        current.next = new_node;
+    }
+}
+
+class Solution {
+    static Node reverse(Node head){
+        Node prev = null;
+        Node curr = head;
+        while(curr != null){
+            Node fwd = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr=fwd;
+        }
+        return prev;
+    }
+    static void unfold(Node head)
+    {
+        Node d1 = new Node(-1);
+        Node d2 = new Node(-1);
+
+        Node t1 = d1;
+        Node t2 = d2;
+
+        Node curr = head;
+        int pos = 1;
+
+        while(curr != null){
+            if(pos % 2 != 0){
+                t1.next = curr;
+                t1 = curr;
+                curr = curr.next;
+            }else{
+                t2.next = curr;
+                t2 = curr;
+                curr = curr.next;
+            }
+            pos++;
+        }
+        t1.next = null;
+        t2.next = null;
+        Node revHead = reverse (d2.next);
+        t1.next = revHead;
+        Node t = d1.next;
+        while(t != null){
+            System.out.print(t.data + " ");
+            t = t.next;
+        }
+    }
+}
+public class Main {
+    
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        LinkedList l1= new LinkedList();
+        for(int i=0;i<n;i++){
+            l1.add(sc.nextInt());
+        }
+        Solution Ob = new Solution();
+        Ob.unfold(l1.head);
+    }
+}
