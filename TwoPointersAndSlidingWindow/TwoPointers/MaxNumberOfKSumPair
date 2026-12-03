@@ -1,0 +1,63 @@
+import java.util.*;
+//TC=O(n) SC = O(n)  HashMap
+class Solution {
+    public int maxOperations(int[] nums, int k) {
+        HashMap<Integer,Integer> mp = new HashMap<>();
+        int count = 0;
+        int n = nums.length;
+        for(int i = 0 ; i < n ; i ++){
+            int res = k - nums[i];
+            if(mp.containsKey(res)){
+                count++;
+                mp.put(res,mp.get(res)-1);
+                if(mp.get(res)==0){
+                    mp.remove(res);
+                }
+            }else{
+                mp.put(nums[i],mp.getOrDefault(nums[i],0)+1);
+            }
+        }
+        return count;
+    }
+}
+/*
+//TC=O(nlogn) SC = O(logn) 2 Pointer
+class Solution {
+    public int maxOperations(int[] nums, int k) {
+        Arrays.sort(nums);
+        int n =nums.length;
+        int count = 0;
+        int l=0 , r = n-1;
+
+        while(l!=r){
+            int sum = nums[l] + nums[r];
+            if(sum == k){
+                count++;
+                l++;
+                r--;
+            }else if(sum >k){
+                r--;
+            }else{
+                l++;
+            }
+        }
+        return count;
+    }
+}
+*/
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n;
+        n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i = 0; i < n; i++)
+            arr[i] = sc.nextInt();
+        int k;
+        k = sc.nextInt();
+        Solution Obj = new Solution();
+        int result = Obj.maxOperations(arr, k);
+        System.out.println(result);
+        sc.close();
+    }
+}
