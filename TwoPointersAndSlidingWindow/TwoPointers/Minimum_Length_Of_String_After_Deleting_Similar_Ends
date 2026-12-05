@@ -1,0 +1,28 @@
+import java.util.*;
+
+class Solution {
+	static int solve(String s) {
+		int l=0,r=s.length()-1,ans=0;
+      while(l<r){
+         if(s.charAt(l)==s.charAt(r)){
+            l++;
+            while(l<r && s.charAt(l)==s.charAt(l-1)) l++;
+
+            r--;
+            while(l<r && s.charAt(r)==s.charAt(r+1)) r--;
+         }else{
+            if(l==r) ans = 0;
+            else ans = r-l+1;
+            break;
+         }
+      }
+      return ans;
+	}
+}
+public class Main{
+	public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      String s = sc.next();
+      System.out.println(Solution.solve(s));
+   }
+}
