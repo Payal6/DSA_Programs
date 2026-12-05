@@ -1,0 +1,40 @@
+import java.io.*;
+import java.util.*;
+class Solution
+{
+      public static int numRescueBoats(int[] people, int limit) {
+      Arrays.sort(people);
+      int n = people.length;
+	    int ct = 0, l = 0, r = n-1;
+
+	   while(l<=r){
+		int acc = people[l]+people[r];
+		if(acc<=limit){
+			l++;
+			r--;
+			ct++;
+		}else{
+			r--;
+			ct++;
+		}
+	   }
+	   return ct;
+      }
+}
+public class Main {
+	
+
+	public static void main(String args[])
+	{
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int k = sc.nextInt();
+		int[] nums = new int[n];
+		for (int i = 0; i < n; i++)
+		{
+			nums[i] = sc.nextInt();
+		}
+		System.out.println(Solution.numRescueBoats(nums, k));
+	}
+
+}
