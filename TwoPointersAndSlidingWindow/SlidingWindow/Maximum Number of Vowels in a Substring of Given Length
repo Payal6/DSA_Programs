@@ -1,0 +1,40 @@
+import java.io.*;
+import java.util.*;
+
+class Solution {
+    boolean isVowel(char ch){
+            if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') 
+                return true;
+            return false;
+        }
+
+    public int maxVowels(String str, int k) {
+
+        int vw=0,maxvw=0;
+        for(int i = 0 ; i < k ; i++){
+            if(isVowel(str.charAt(i))) vw++;
+        }
+        maxvw=vw;
+
+        int i=0,j=k-1,n=str.length();
+        while(j<n-1){
+            if(isVowel(str.charAt(i))) vw--;
+            if(isVowel(str.charAt(j+1))) vw++;
+            i++;j++;
+
+            if(vw>maxvw) maxvw=vw;
+        }
+        return maxvw;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.next();
+        int k = sc.nextInt();
+        sc.close();
+        Solution Obj = new Solution();
+        System.out.print(Obj.maxVowels(str, k));
+    }
+}
