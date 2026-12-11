@@ -1,0 +1,17 @@
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int n = s.length(),i=0,maxLen=0,j=0;
+        boolean[] visited = new boolean[256];
+        while(j<n){
+            char ch = s.charAt(j);
+            while(visited[ch]){
+                visited[s.charAt(i)]=false;
+                i++;
+            }
+            visited[ch] = true;
+            j++;
+            maxLen = Math.max(maxLen,j-i);
+        }
+        return maxLen;
+    }
+}
