@@ -1,0 +1,46 @@
+class Solution {
+    public int longestSubstring(String s, int k) {
+        int ans = 0;
+        for(int uc=1;uc<=26;uc++){
+            int[] f = new int[26];
+            int i=0,j=0,atK=0,puc=0;
+            while(j<s.length()){
+                if(puc<=uc){
+                    f[s.charAt(j)-'a']++;
+                    if(f[s.charAt(j)-'a']==1) puc++;
+                    if(f[s.charAt(j)-'a']==k) atK++;
+                    j++;
+                }else{
+                    f[s.charAt(i)-'a']--;
+                    if(f[s.charAt(i)-'a']==0) puc--;
+                    if(f[s.charAt(i)-'a']+1==k) atK--;
+                    i++;
+                }
+                if(uc==puc&&uc==atK) ans = Math.max(ans,j-i); 
+            }
+        }
+       return ans;
+      }
+}      
+
+        //brute force approach        
+        //int n = s.length(),maxLen=0;
+
+        /*for(int i = 0 ; i < n ; i++){
+            int[] freq = new int[26];
+            for(int j = i ; j < n ; j++){
+                char ch = s.charAt(j);
+                freq[ch-'a']++;
+                boolean valid =true;
+                for(int f=0;f<26;f++){
+                    if(freq[f] > 0 && freq[f] < k){
+                        valid=false;
+                        break;
+                    }
+                }
+                if(valid){
+                    maxLen=Math.max(maxLen,j-i+1);
+                }
+            }
+        }
+        return maxLen;*/
