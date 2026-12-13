@@ -1,0 +1,56 @@
+class Solution {
+    public String minWindow(String s, String t) {
+      int[] f1 = new int[60];
+      int[] f2 = new int[60];  
+      int m=s.length(),n=t.length(),req=0;
+      for(int i=0;i<n;i++){
+        f1[t.charAt(i)-'A']++;
+        if(f1[t.charAt(i)-'A']==1) req++;
+      }  
+      int i=0,j=0,have=0,l=-1,r=-1,ans=Integer.MAX_VALUE;
+      while(j<m){
+        char ch = s.charAt(j);
+        f2[ch-'A']++;
+        if(f1[ch-'A']==f2[ch-'A']) have++;
+        j++;
+        while(req==have){
+            if(j-i<ans){
+                ans=j-i;l=i;r=j;
+            }
+            char ch1 = s.charAt(i);
+            f2[ch1-'A']--;
+            if(f1[ch1-'A']>f2[ch1-'A']) have--;
+            i++;
+        }
+      }
+      if(l==-1) return "";
+      return s.substring(l,r);
+    }
+}
+        /* Brute Force
+        int m = s.length();
+        int n = t.length();
+        String ans = "";
+        int minLen = Integer.MAX_VALUE;
+        for(int i = 0 ; i < m ; i++){
+            for(int j = 0 ; j < m ; j++){
+                int[] freq = new int[128];
+
+                for(int k=i ; k<=j ; k++){
+                    freq[s.charAt(k)]++;
+                }
+                boolean valid = true;
+                for(int k = 0 ; k < n ; k++){
+                    if(freq[t.charAt(k)]==0){
+                        valid = false;
+                        break;
+                    }
+                    freq[t.charAt(k)]--;
+                }
+                if(valid && (j-i+1) < minLen) {
+                    minLen = j-i+1;
+                    ans = s.substring(i,j+1);
+                }
+            }
+        }
+        return ans;*/
