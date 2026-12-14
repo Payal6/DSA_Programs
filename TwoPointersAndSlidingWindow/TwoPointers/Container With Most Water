@@ -1,0 +1,26 @@
+class Solution {
+    public int maxArea(int[] heights) {
+        int maxA=0,n=heights.length;
+        int l=0,r=n-1;
+        while(l<=r){
+            int width = r-l;
+            int minHt = Math.min(heights[l],heights[r]);
+            int area = width*minHt;
+            maxA = Math.max(area,maxA);
+            if(heights[l]<heights[r]) l++;
+            else r--;
+        }
+        return maxA;
+    }
+}
+    /*int n = heights.length,MaxA=0;
+       for(int i=0 ;i < n ;i++){
+        for(int j = i+1;j<n;j++){
+            int width = j-i;
+            int minHt = Math.min(heights[i],heights[j]);
+            int area = width*minHt;
+            MaxA = Math.max(area,MaxA);
+        }
+       }
+       return MaxA;
+      */  
